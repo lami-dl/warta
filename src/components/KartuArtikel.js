@@ -3,13 +3,19 @@ import { Ionicons } from '@expo/vector-icons';
 import { WARNA } from '@/constants/warna';
 
 // Kartu untuk satu artikel. Data artikel dikirim lewat props `artikel`.
-// `disukai` (true/false) dan `onTekanDisukai` (fungsi) dikirim oleh Beranda.
-export default function KartuArtikel({ artikel, disukai, onTekanDisukai }) {
+// `disukai` (true/false), `onTekan` (fungsi membuka detail), dan
+// `onTekanDisukai` (fungsi) dikirim oleh Beranda.
+export default function KartuArtikel({
+  artikel,
+  disukai,
+  onTekan,
+  onTekanDisukai,
+}) {
   const populer = artikel.reactions.likes > 1000;
   const jumlahSuka = artikel.reactions.likes + (disukai ? 1 : 0);
 
   return (
-    <View style={styles.kartu}>
+    <Pressable style={styles.kartu} onPress={onTekan}>
       <View style={styles.kepala}>
         <Image
           source={{ uri: `https://dummyjson.com/icon/${artikel.userId}/64` }}
@@ -51,7 +57,7 @@ export default function KartuArtikel({ artikel, disukai, onTekanDisukai }) {
           <Text style={styles.teksInfo}>{artikel.views}</Text>
         </View>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
