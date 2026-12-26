@@ -1,10 +1,12 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { WARNA } from '@/constants/warna';
 
 // Kartu untuk satu artikel. Data artikel dikirim lewat props `artikel`.
-export default function KartuArtikel({ artikel }) {
+// `disukai` (true/false) dan `onTekanDisukai` (fungsi) dikirim oleh Beranda.
+export default function KartuArtikel({ artikel, disukai, onTekanDisukai }) {
   const populer = artikel.reactions.likes > 1000;
+  const jumlahSuka = artikel.reactions.likes + (disukai ? 1 : 0);
 
   return (
     <View style={styles.kartu}>
@@ -36,10 +38,14 @@ export default function KartuArtikel({ artikel }) {
       </View>
 
       <View style={styles.barisInfo}>
-        <View style={styles.info}>
-          <Ionicons name="heart-outline" size={16} color={WARNA.teksRedup} />
-          <Text style={styles.teksInfo}>{artikel.reactions.likes}</Text>
-        </View>
+        <Pressable style={styles.info} onPress={onTekanDisukai} hitSlop={8}>
+          <Ionicons
+            name={disukai ? 'heart' : 'heart-outline'}
+            size={16}
+            color={disukai ? WARNA.favorit : WARNA.teksRedup}
+          />
+          <Text style={styles.teksInfo}>{jumlahSuka}</Text>
+        </Pressable>
         <View style={styles.info}>
           <Ionicons name="eye-outline" size={16} color={WARNA.teksRedup} />
           <Text style={styles.teksInfo}>{artikel.views}</Text>
